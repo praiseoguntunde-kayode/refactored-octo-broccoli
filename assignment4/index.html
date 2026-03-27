@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Color Picker</title>
+</head>
+<body>
+  <h2>Random Color Picker</h2>
+  <button id="colorBtn">Pick Color</button>
+  <p id="colorCode"></p>
+
+  <script>
+    const colorBtn = document.getElementById("colorBtn");
+    const colorCode = document.getElementById("colorCode");
+
+    function getRandomColor() {
+      let letters = "0123456789ABCDEF";
+      let color = "#";
+
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+
+      return color;
+    }
+
+    colorBtn.onclick = function () {
+      let randomColor = getRandomColor();
+      document.body.style.backgroundColor = randomColor;
+      colorCode.textContent = "Color: " + randomColor;
+    };
+  </script>
+</body>
+</html>
